@@ -45,9 +45,9 @@ main{padding-top:22px}
 .sec-hd .badge{background:var(--brand2);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
 .tblwrap{overflow:auto;max-height:78vh;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:1220px;font-size:13px}
+table{width:auto;border-collapse:collapse;min-width:max(100%,1220px);font-size:13px}
 th{background:#fafbfd;color:var(--ink2);font-weight:650;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:3}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;max-width:340px}
 tbody tr:last-child td{border-bottom:none}
 tbody tr.row:hover{background:#f8faff;cursor:pointer}
 .rk{font-weight:750;color:var(--brand);font-variant-numeric:tabular-nums}
@@ -64,8 +64,8 @@ tbody tr.row:hover .school{background:#f8faff}
 .pill.n{background:#f1f3f6;color:var(--ink2)}
 .subnote{font-size:11px;color:var(--muted);margin-top:3px;max-height:2.9em;overflow:hidden;line-height:1.45}
 .qs{color:var(--ink2);font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:4px;max-width:290px}
-.chip{background:#f2f5fa;border:1px solid #e8ecf3;color:var(--ink2);border-radius:5px;padding:1px 6px;font-size:11px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;max-width:290px;overflow:hidden}
+.chip{background:#f2f5fa;border:1px solid #e8ecf3;color:var(--ink2);border-radius:5px;padding:1px 6px;font-size:11px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}.chip.more{background:transparent;border-color:transparent;color:var(--muted);padding:1px 2px}.chip.more{background:transparent;border-color:transparent;color:var(--muted);padding:1px 2px}
 .detail{background:#fbfcff}
 .detail td{padding:12px 16px 16px;color:var(--ink2)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
@@ -74,11 +74,12 @@ tbody tr.row:hover .school{background:#f8faff}
 .dbox ul{margin:0;padding-left:18px}
 .dbox li{margin:2px 0}
 .empty{padding:40px;text-align:center;color:var(--muted)}
-.note-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.note-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);overflow:hidden}
 .note-box h3{margin:0 0 10px;font-size:15px}
 .note-box p{margin:6px 0;color:var(--ink2);font-size:13px}
 .conv{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;min-width:0}
-.conv th,.conv td{border:1px solid var(--line);padding:6px 10px;text-align:center;position:static}
+.conv th,.conv td{border:1px solid var(--line);padding:6px 10px;text-align:center;position:static;white-space:normal}
+.convwrap{max-height:none;margin-top:10px;border-radius:8px}
 .conv th{background:#fafbfd}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 0}
 @media(max-width:900px){
@@ -90,6 +91,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 0}
 .bar-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 12px}
 .bar-in>*{min-width:0}
 .tabs,.search,.count{grid-column:1/-1}
+.tabs{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto}
+.conv{font-size:12px}
+.conv th,.conv td{padding:5px 6px}
 .search{min-width:0}
 select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
 h1{font-size:24px}
@@ -99,7 +105,7 @@ h1{font-size:24px}
 .kpi b{font-size:19px}
 .notice{font-size:12px;padding:10px 12px}
 .tblwrap{max-height:72vh;border-radius:0 0 10px 10px}
-table{font-size:12px;min-width:1080px}
+table{font-size:12px;min-width:max(100%,1080px)}
 th,td{padding:8px 10px}
 .school{min-width:150px}
 .school b{font-size:12.5px}
@@ -141,14 +147,14 @@ footer{font-size:11px}
 <section class="section note-box" id="conv">
   <h3>语言分数对照速查（新托福 1–6 分制｜雅思 0–9 分制｜旧托福 0–120 分）</h3>
   <p>ETS 官方对照为统计区间而非等价关系；下表按 <a href="https://www.ets.org/toefl/institutions/ibt/score-scale-update.html" target="_blank" rel="noopener">ETS 官方分数对照表 ↗</a> 整理：旧制 100 分对应新制 5，90 分对应 4.5，80 分对应 4。用于快速判断目标分档，不能替代学校官网要求。</p>
-  <table class="conv"><thead><tr><th>新托福（1–6）</th><th>旧托福参考（0–120）</th><th>雅思参考</th><th>CEFR</th></tr></thead><tbody>
+  <div class="tblwrap convwrap"><table class="conv"><thead><tr><th>新托福<br>（1–6）</th><th>旧托福参考<br>（0–120）</th><th>雅思参考</th><th>CEFR</th></tr></thead><tbody>
     <tr><td>6.0</td><td>114–120</td><td>8.0–9.0</td><td>C2</td></tr>
     <tr><td>5.5</td><td>107–113</td><td>7.5</td><td>C1</td></tr>
     <tr><td>5.0</td><td>95–106</td><td>7.0</td><td>C1</td></tr>
     <tr><td>4.5</td><td>86–94</td><td>6.5</td><td>B2–C1</td></tr>
     <tr><td>4.0</td><td>72–85</td><td>6.0</td><td>B2</td></tr>
     <tr><td>3.5</td><td>58–71</td><td>5.5</td><td>B1</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <p style="margin-top:10px;font-size:12px;color:var(--muted)">过渡期内成绩单同时显示新旧分数；若官网仍写旧制（如 90/100），表中「新托福」列为按 ETS 区间换算的参考档，并在详情备注中标出。</p>
   <div id="sources" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
 </section>
@@ -172,7 +178,12 @@ function pill(v, kind){
 }
 function chips(arr){
   if(!arr || !arr.length) return '<span style="color:var(--muted)">未注明</span>';
-  return '<div class="chips">' + arr.map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>';
+  const narrow = window.matchMedia('(max-width:700px)').matches;
+  const short = arr.map(x => String(x).length > 26 ? String(x).slice(0, 24) + '…' : String(x));
+  const shown = narrow ? arr.slice(0, 2) : arr;
+  let html = '<div class="chips">' + shown.map((x, i) => '<span class="chip" title="' + esc(x) + '">' + esc(short[i]) + '</span>').join('');
+  if(narrow && short.length > 2) html += '<span class="chip more">+' + (short.length - 2) + '</span>';
+  return html + '</div>';
 }
 function num(v){ const n = parseFloat(String(v||'').replace(/[^0-9.]/g,'')); return isNaN(n) ? 9999 : n; }
 
