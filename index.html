@@ -44,20 +44,25 @@ main{padding-top:22px}
 .sec-hd h2{font-size:19px;margin:0;font-weight:700}
 .sec-hd .badge{background:var(--brand2);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
-.tblwrap{overflow-x:auto}
+.tblwrap{overflow:auto;max-height:78vh;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:1220px;font-size:13px}
-th{background:#fafbfd;color:var(--ink2);font-weight:650;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:1}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#fafbfd;color:var(--ink2);font-weight:650;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:3}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
 tbody tr:last-child td{border-bottom:none}
 tbody tr.row:hover{background:#f8faff;cursor:pointer}
 .rk{font-weight:750;color:var(--brand);font-variant-numeric:tabular-nums}
-.school{min-width:210px}
+.school{min-width:210px;position:sticky;left:0;z-index:2;background:var(--card);box-shadow:1px 0 0 var(--line)}
+thead th:nth-child(2){left:0;z-index:4;background:#fafbfd;box-shadow:1px 0 0 var(--line)}
+.conv thead th{left:auto;z-index:auto;box-shadow:none}
+tbody tr.row:hover .school{background:#f8faff}
 .school b{display:block;font-weight:650}
-.school span{color:var(--muted);font-size:11.5px}
-.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:650;white-space:nowrap}
+.school span{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}
+.school span+span{margin-top:2px;font-size:10.5px}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:650;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top;box-sizing:border-box}
 .pill.g{background:var(--okbg);color:var(--ok)}
 .pill.w{background:var(--warnbg);color:var(--warn)}
 .pill.n{background:#f1f3f6;color:var(--ink2)}
+.subnote{font-size:11px;color:var(--muted);margin-top:3px;max-height:2.9em;overflow:hidden;line-height:1.45}
 .qs{color:var(--ink2);font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:4px;max-width:290px}
 .chip{background:#f2f5fa;border:1px solid #e8ecf3;color:var(--ink2);border-radius:5px;padding:1px 6px;font-size:11px;white-space:nowrap}
@@ -76,7 +81,36 @@ tbody tr.row:hover{background:#f8faff;cursor:pointer}
 .conv th,.conv td{border:1px solid var(--line);padding:6px 10px;text-align:center;position:static}
 .conv th{background:#fafbfd}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 0}
-@media(max-width:700px){.hd{padding:24px 16px}.wrap{padding:0 12px 40px}.bar-in{padding:8px 12px}h1{font-size:24px}.count{width:100%;margin-left:0}}
+@media(max-width:900px){
+.dgrid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.hd{padding:24px 16px}
+.wrap{padding:0 12px 40px}
+.bar-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 12px}
+.bar-in>*{min-width:0}
+.tabs,.search,.count{grid-column:1/-1}
+.search{min-width:0}
+select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+h1{font-size:24px}
+.sub{font-size:13px}
+.kpis{gap:8px}
+.kpi{flex:1 1 calc(50% - 8px);min-width:0;padding:10px 14px}
+.kpi b{font-size:19px}
+.notice{font-size:12px;padding:10px 12px}
+.tblwrap{max-height:72vh;border-radius:0 0 10px 10px}
+table{font-size:12px;min-width:1080px}
+th,td{padding:8px 10px}
+.school{min-width:150px}
+.school b{font-size:12.5px}
+.school span{font-size:10.5px}
+.chips{max-width:220px}
+.chip{font-size:10px}
+.rk{font-size:11px}
+.count{margin-left:0}
+.sec-hd h2{font-size:17px}
+footer{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -91,7 +125,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 0}
       <div class="kpi"><b id="kpi-country">—</b><span>国家 / 地区</span></div>
       <div class="kpi"><b id="kpi-ok">—</b><span>已附官网来源</span></div>
     </div>
-    <div class="notice"><b>口径说明：</b>ETS 自 2026 年 1 月 21 日起将托福 iBT 改为 1–6 分制（0.5 分档），过渡期至 2028 年 1 月，成绩单同时显示旧 0–120 分。表中「新托福」为 1–6 分制要求；各国高校官网更新速度不一，仍写旧制的同时列出旧分。雅思按 0–9 分制。官网中的「iBT26」即 2026 年 1 月 21 日起的新托福（如 MIT 原文写作 “100 iBT 或 5 iBT26”），本表统一按此口径收录。全球榜单排除中国内地、香港、澳门、台湾院校，但包含美国院校。**同一学校同一专业只保留一行**，行内并置 U.S. News 与 QS 名次，不再出现美国榜、全球榜两条重复记录；学校名下的「U.S. News 榜 · QS 专业榜」标记它在哪个榜单入榜。两榜排名口径不同，数字不宜直接互比。「QS 综合」为 QS 2026 World University Rankings 世界大学综合排名，「QS 专业」为 QS 2026 by Subject 对应学科排名，两者不是同一个榜单；QS 专业名次取自各学科前 200 名，200 名以外或未上榜显示「—」，未编造名次。同一学校若进入多个专业榜单，会在各专业下分别出现一次，这是正常情况。部分非英语国家项目以英语授课，语言要求以项目页为准。申请前请以项目官网最新页面为准。</div>
+    <div class="notice"><b>口径说明：</b>ETS 自 2026 年 1 月 21 日起将托福 iBT 改为 1–6 分制（0.5 分档），过渡期至 2028 年 1 月，成绩单同时显示旧 0–120 分。表中「新托福」为 1–6 分制要求；各国高校官网更新速度不一，仍写旧制的同时列出旧分。雅思按 0–9 分制。官网中的「iBT26」即 2026 年 1 月 21 日起的新托福（如 MIT 原文写作 “100 iBT 或 5 iBT26”），本表统一按此口径收录。全球榜单排除中国内地、香港、澳门、台湾院校，但包含美国院校。<b>同一学校同一专业只保留一行</b>，行内并置 U.S. News 与 QS 名次，不再出现美国榜、全球榜两条重复记录；学校名下的「U.S. News 榜 · QS 专业榜」标记它在哪个榜单入榜。两榜排名口径不同，数字不宜直接互比。「QS 综合」为 QS 2026 World University Rankings 世界大学综合排名，「QS 专业」为 QS 2026 by Subject 对应学科排名，两者不是同一个榜单；QS 专业名次取自各学科前 200 名，200 名以外或未上榜显示「—」，未编造名次。同一学校若进入多个专业榜单，会在各专业下分别出现一次，这是正常情况。部分非英语国家项目以英语授课，语言要求以项目页为准。申请前请以项目官网最新页面为准。</div>
   </div>
 </header>
 <div class="bar"><div class="bar-in">
@@ -131,9 +165,9 @@ let current = 'all';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function pill(v, kind){
-  if(!v || String(v).startsWith('未注明')) return '<span class="pill n">' + (v && v.length > 8 ? '详见详情' : '未注明') + '</span>';
+  if(!v || String(v).startsWith('未注明')) return '<span class="pill n" title="' + esc(String(v||'')) + '">' + (v && String(v).length > 8 ? '详见' : '未注明') + '</span>';
   const s = String(v);
-  const short = s.length > 22 ? '详见详情' : s;
+  const short = s.length > 22 ? '详见' : s;
   return '<span class="pill ' + (kind||'g') + '" title="' + esc(s) + '">' + esc(short) + '</span>';
 }
 function chips(arr){
@@ -183,10 +217,10 @@ function render(){
         '<td style="white-space:nowrap;color:var(--ink2)">' + esc(r.country) + '</td>' +
         '<td class="qs">' + (r.qs_overall_rank ? '#' + esc(r.qs_overall_rank) : '<span style="color:var(--muted)">—</span>') + '</td>' +
         '<td class="qs">' + (r.qs_subject_rank ? '#' + esc(r.qs_subject_rank) : '<span style="color:var(--muted)">—</span>') + '</td>' +
-        '<td>' + pill(r.ielts) + (r.ielts_sub && r.ielts_sub !== r.ielts ? '<div style="font-size:11px;color:var(--muted);margin-top:3px">单项 ' + esc(r.ielts_sub) + '</div>' : '') + '</td>' +
+        '<td>' + pill(r.ielts) + (r.ielts_sub && r.ielts_sub !== r.ielts ? '<div class="subnote">单项 ' + esc(r.ielts_sub) + '</div>' : '') + '</td>' +
         '<td>' + pill(r.toefl_new) + '</td>' +
-        '<td style="color:var(--ink2)">' + esc(r.toefl_old || '—') + '</td>' +
-        '<td>' + esc(r.lor || '—') + '</td>' +
+        '<td style="color:var(--ink2)">' + (String(r.toefl_old || '').length > 6 ? '<span class="pill n" title="' + esc(r.toefl_old) + '">详见</span>' : esc(r.toefl_old || '—')) + '</td>' +
+        '<td>' + (String(r.lor || '').length > 6 ? '<span class="pill n" title="' + esc(r.lor) + '">详见</span>' : esc(r.lor || '—')) + '</td>' +
         '<td>' + chips(r.materials) + '</td>' +
         '<td style="color:var(--ink2);font-size:12px">' + esc(r.gre || '—') + '</td>' +
         '<td style="white-space:nowrap">' + src + '</td></tr>' +
